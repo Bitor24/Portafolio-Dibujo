@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portafolio de Dibujo para Ingeniería</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   1. VARIABLES DE DISEÑO (colores oscuros, suaves a la vista)
+   ========================================================= */
+:root{
+  --bg:#0f151b;          /* fondo principal: azul pizarra */
+  --surface:#161e26;     /* tarjetas y marcos */
+  --line:#27333f;        /* bordes sutiles */
+  --text:#dde6ee;        /* texto principal (no blanco puro) */
+  --muted:#8c9dad;       /* texto secundario */
+  --accent:#6fb7d9;      /* azul "plano técnico" */
+  --dim:#d9b36f;         /* ámbar: líneas de cota */
+  --radius:6px;
+  --font:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+
+/* =========================================================
+   2. BASE
+   ========================================================= */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{
+  background:var(--bg);color:var(--text);font-family:var(--font);
+  line-height:1.65;font-size:1rem;
+  /* cuadrícula de dibujo muy tenue como fondo */
+  background-image:
+    linear-gradient(rgba(111,183,217,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(111,183,217,.045) 1px,transparent 1px);
+  background-size:32px 32px;
+}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{width:min(1080px,92%);margin-inline:auto}
+
+/* barra de progreso de lectura */
+#progreso{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:60}
+
+/* =========================================================
+   3. CABECERA / NAVEGACIÓN
+   ========================================================= */
+header.top{
+  position:sticky;top:0;z-index:50;
+  background:rgba(15,21,27,.88);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+.marca{font-weight:800;letter-spacing:.01em}
+.marca span{color:var(--accent)}
+nav.links{display:flex;gap:1.4rem;font-size:.92rem;color:var(--muted)}
+nav.links a:hover{color:var(--text)}
+
+/* =========================================================
+   4. HERO
+   ========================================================= */
+.hero{padding:clamp(3rem,8vw,6rem) 0 3rem}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(2.3rem,5.6vw,4rem);line-height:1.05;font-weight:800;letter-spacing:-.025em}
+.hero p.lead{margin-top:1.2rem;color:var(--muted);max-width:46ch;font-size:1.08rem}
+.ficha{margin-top:1.8rem;display:grid;grid-template-columns:auto 1fr;gap:.35rem 1.2rem;font-size:.92rem}
+.ficha dt{color:var(--muted)}
+.ficha dd{font-weight:500}
+.btn{
+  display:inline-block;margin-top:2rem;padding:.8rem 1.4rem;border-radius:var(--radius);
+  background:var(--accent);color:#0c1319;font-weight:700;transition:transform .2s,background .2s;
+}
+.btn:hover{transform:translateY(-2px);background:#8accea}
+
+/* dibujo técnico animado (las 3 vistas de una pieza) */
+.plano{width:100%;height:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.plano .tr{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;
+  stroke-dasharray:1;stroke-dashoffset:1;animation:trazar 1.8s ease forwards}
+.plano .tr:nth-of-type(2){animation-delay:.35s}
+.plano .tr:nth-of-type(3){animation-delay:.7s}
+.plano .oculta{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4;opacity:0;animation:aparece .8s 1.7s forwards}
+.plano .guia{stroke:var(--line);stroke-width:1;stroke-dasharray:3 5;opacity:0;animation:aparece .8s 1.4s forwards}
+.plano .cota{stroke:var(--dim);stroke-width:1.3;fill:none;opacity:0;animation:aparece .8s 2.2s forwards}
+.plano text{fill:var(--dim);font:600 11px var(--font);opacity:0;animation:aparece .8s 2.4s forwards}
+@keyframes trazar{to{stroke-dashoffset:0}}
+@keyframes aparece{to{opacity:1}}
+
+/* =========================================================
+   5. ÍNDICE DE SEMANAS
+   ========================================================= */
+.indice{padding:1rem 0 3rem}
+.indice h2,.seccion-titulo{font-size:1.5rem;font-weight:800;letter-spacing:-.01em;margin-bottom:1.2rem}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:.55rem}
+.chips a{
+  text-align:center;padding:.6rem 0;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--surface);color:var(--muted);font-weight:700;font-size:.95rem;
+  transition:border-color .2s,color .2s,transform .2s;
+}
+.chips a:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+
+/* =========================================================
+   6. VIDEO DE PRESENTACIÓN
+   ========================================================= */
+.video{padding:3rem 0 4rem;border-top:1px solid var(--line)}
+.video p.sub{color:var(--muted);max-width:60ch;margin-bottom:1.5rem}
+.pantalla{aspect-ratio:16/9;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.pantalla iframe,.pantalla video{width:100%;height:100%;border:0;display:block;background:#000}
+
+/* =========================================================
+   7. SECCIONES DE SEMANAS
+   ========================================================= */
+.semana{padding:3.5rem 0;border-top:1px solid var(--line)}
+.semana .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:2.5rem;align-items:start}
+.semana .num{color:var(--accent);font-weight:700;font-size:.95rem}
+.semana h3{font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.2;margin:.3rem 0 .9rem;letter-spacing:-.015em}
+.semana p{color:var(--muted);max-width:44ch}
+.tags{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.1rem;list-style:none}
+.tags li{font-size:.82rem;padding:.2rem .65rem;border:1px solid var(--line);border-radius:99px;color:var(--text)}
+
+/* marco de lámina con cajetín inferior, como en un plano real */
+.lamina{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.lamina .vista{aspect-ratio:4/3;display:grid;place-items:center;cursor:zoom-in;background:#0c1116}
+.lamina img{width:100%;height:100%;object-fit:contain;display:block}
+.ph{ /* espacio reservado cuando aún no hay imagen */
+  width:100%;height:100%;display:grid;place-items:center;text-align:center;padding:1rem;
+  color:var(--muted);font-size:.9rem;cursor:default;
+  background-image:
+    linear-gradient(rgba(111,183,217,.09) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(111,183,217,.09) 1px,transparent 1px);
+  background-size:20px 20px;
+}
+.cajetin{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 1rem;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}
+.cajetin b{color:var(--text);font-weight:600}
+
+/* =========================================================
+   8. VISOR DE IMAGEN AMPLIADA
+   ========================================================= */
+dialog{border:0;background:transparent;max-width:94vw;max-height:94vh;margin:auto}
+dialog::backdrop{background:rgba(6,9,12,.88)}
+dialog img{max-width:94vw;max-height:90vh;border-radius:var(--radius);display:block}
+
+/* =========================================================
+   9. PIE
+   ========================================================= */
+footer{padding:2.5rem 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;text-align:center}
+
+/* =========================================================
+   10. ANIMACIÓN AL HACER SCROLL
+   ========================================================= */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.reveal.d2{transition-delay:.12s}
+
+/* =========================================================
+   11. RESPONSIVE
+   ========================================================= */
+@media(max-width:820px){
+  .hero .wrap,.semana .wrap{grid-template-columns:1fr;gap:1.8rem}
+  nav.links{gap:1rem}
+  .semana{padding:2.6rem 0}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .plano *{animation:none!important;opacity:1!important;stroke-dashoffset:0!important}
+}
+</style>
+</head>
+
+<body>
+<div id="progreso"></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="marca" href="#inicio">Dibujo <span>para Ingeniería</span></a>
+    <nav class="links" aria-label="Principal">
+      <a href="#video">Video</a>
+      <a href="#indice">Semanas</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1 id="h-titulo">Portafolio de Dibujo para Ingeniería</h1>
+        <p class="lead">Los proyectos que desarrollé en clase, desde la semana 1 hasta la semana 17, ordenados para que puedas revisarlos uno por uno.</p>
+        <dl class="ficha">
+          <dt>Estudiante</dt><dd id="f-nombre"></dd>
+          <dt>Curso</dt><dd id="f-curso"></dd>
+          <dt>Profesor</dt><dd id="f-profesor"></dd>
+        </dl>
+        <a class="btn" href="#video">Ver presentación</a>
+      </div>
+
+      <!-- Tres vistas ortogonales de una pieza (se dibujan solas al cargar) -->
+      <svg class="plano" viewBox="0 0 440 340" role="img" aria-label="Dibujo animado de las tres vistas de una pieza en L">
+        <!-- líneas de proyección -->
+        <line class="guia" x1="40" y1="130" x2="40" y2="190"/><line class="guia" x1="240" y1="130" x2="240" y2="190"/>
+        <line class="guia" x1="240" y1="190" x2="300" y2="190"/><line class="guia" x1="240" y1="270" x2="300" y2="270"/>
+        <!-- vista superior -->
+        <path class="tr" pathLength="1" d="M40 50H240V130H40Z"/>
+        <path class="tr" pathLength="1" d="M140 50V130"/>
+        <circle class="oculta" cx="90" cy="90" r="18" style="stroke:var(--accent);stroke-dasharray:none"/>
+        <!-- vista frontal (L) -->
+        <path class="tr" pathLength="1" d="M40 190H240V230H140V300H40Z"/>
+        <line class="oculta" x1="70" y1="230" x2="70" y2="300"/><line class="oculta" x1="110" y1="230" x2="110" y2="300"/>
+        <!-- vista lateral -->
+        <path class="tr" pathLength="1" d="M300 190H380V300H300Z"/>
+        <line class="oculta" x1="300" y1="230" x2="380" y2="230" style="stroke-dasharray:none;stroke:var(--accent)"/>
+        <!-- cotas -->
+        <path class="cota" d="M40 322H240M40 316V328M240 316V328"/>
+        <text x="132" y="318">200</text>
+        <path class="cota" d="M404 190V300M398 190H410M398 300H410"/>
+        <text x="410" y="250">110</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ================= ÍNDICE ================= -->
+  <section class="indice" id="indice">
+    <div class="wrap">
+      <h2>Ir a una semana</h2>
+      <nav class="chips" id="chips" aria-label="Semanas"></nav>
+    </div>
+  </section>
+
+  <!-- ================= VIDEO ================= -->
+  <section class="video" id="video">
+    <div class="wrap reveal">
+      <h2 class="seccion-titulo">Video de presentación</h2>
+      <p class="sub">Un recorrido corto por mi trabajo y lo que aprendí durante el ciclo.</p>
+      <div class="pantalla" id="pantalla"></div>
+    </div>
+  </section>
+
+  <!-- ================= SEMANAS (se generan con JavaScript) ================= -->
+  <div id="semanas"></div>
+</main>
+
+<footer><div class="wrap" id="pie"></div></footer>
+
+<!-- Visor ampliado de imágenes -->
+<dialog id="visor"><img alt=""></dialog>
+
+<script>
+/* =========================================================
+   CONFIGURACIÓN: EDITA SOLO ESTA SECCIÓN
+   ========================================================= */
+const CONFIG = {
+  nombre:   "Tu nombre y apellido",
+  curso:    "Dibujo para Ingeniería · UTP",
+  profesor: "Nombre del profesor",
+  /* VIDEO: elige una opción
+     { tipo:"youtube", id:"ID_DEL_VIDEO" }          (la parte final del enlace de YouTube)
+     { tipo:"archivo", src:"video/presentacion.mp4" } (archivo junto a este HTML) */
+  video: { tipo:"archivo", src:"video/presentacion.mp4" }
+};
+
+/* Una entrada por semana. Cambia título, descripción y etiquetas.
+   Las imágenes se buscan en la carpeta  imagenes/semana-01.jpg ... semana-17.jpg
+   (o cambia el campo "img" si tu archivo tiene otro nombre). */
+const SEMANAS = [
+  { t:"Introducción y normas del dibujo técnico", d:"Instrumentos, formatos de papel y primeras normas de presentación.", tags:["Normas","Formatos"] },
+  { t:"Líneas y letras normalizadas", d:"Tipos de línea y escritura técnica para que un plano se lea sin dudas.", tags:["Líneas","Rotulado"] },
+  { t:"Construcciones geométricas", d:"Polígonos, tangencias y empalmes resueltos con regla y compás.", tags:["Geometría","Tangencias"] },
+  { t:"Escalas y acotado básico", d:"Cómo representar piezas grandes o pequeñas y colocar sus medidas.", tags:["Escalas","Cotas"] },
+  { t:"Proyección ortogonal: vistas principales", d:"Vista frontal, superior y lateral de una pieza.", tags:["Vistas","Proyección"] },
+  { t:"Vistas faltantes y líneas ocultas", d:"Completar la tercera vista a partir de dos dadas.", tags:["Vistas","Líneas ocultas"] },
+  { t:"Perspectiva isométrica", d:"Dibujo de piezas en 3D sobre ejes a 30 grados.", tags:["Isométrico","3D"] },
+  { t:"Proyecto integrador de medio ciclo", d:"Aplicación conjunta de vistas, escalas, cotas e isométrico.", tags:["Proyecto","Evaluación"] },
+  { t:"Perspectiva oblicua y caballera", d:"Otra forma de mostrar el volumen de una pieza.", tags:["Oblicua","Caballera"] },
+  { t:"Cortes y secciones", d:"Mostrar el interior de una pieza con cortes totales y medios cortes.", tags:["Cortes","Secciones"] },
+  { t:"Cortes especiales y rayado", d:"Cortes parciales, desplazados y uso correcto del rayado.", tags:["Rayado","Cortes"] },
+  { t:"Acotado avanzado y tolerancias", d:"Cotas funcionales, ajustes y tolerancias dimensionales.", tags:["Tolerancias","Acotado"] },
+  { t:"Introducción al dibujo asistido por computadora", d:"Entorno de trabajo, capas y herramientas básicas del software CAD.", tags:["CAD","Capas"] },
+  { t:"Dibujo 2D en CAD", d:"Vistas y acotado de piezas dibujadas digitalmente.", tags:["CAD","2D"] },
+  { t:"Modelado 3D básico", d:"Sólidos simples, extrusiones y operaciones booleanas.", tags:["3D","Modelado"] },
+  { t:"Planos de conjunto y despiece", d:"Representar un ensamble y cada una de sus partes.", tags:["Ensamble","Despiece"] },
+  { t:"Proyecto final", d:"Plano completo que reúne lo aprendido durante el ciclo.", tags:["Proyecto","Final"] }
+];
+
+/* =========================================================
+   CÓDIGO (no necesitas tocar nada de aquí hacia abajo)
+   ========================================================= */
+const $ = (s) => document.querySelector(s);
+const pad = (n) => String(n).padStart(2, "0");
+
+/* 1. Datos de la ficha y pie de página */
+$("#f-nombre").textContent = CONFIG.nombre;
+$("#f-curso").textContent = CONFIG.curso;
+$("#f-profesor").textContent = CONFIG.profesor;
+$("#pie").textContent = CONFIG.nombre + " · " + CONFIG.curso;
+
+/* 2. Placeholder reutilizable cuando falta una imagen o video */
+function crearPlaceholder(texto) {
+  const d = document.createElement("div");
+  d.className = "ph";
+  d.textContent = texto;
+  return d;
+}
+
+/* 3. Índice de semanas + secciones de semanas */
+const chips = $("#chips");
+const cont = $("#semanas");
+const visor = $("#visor");
+
+SEMANAS.forEach((s, i) => {
+  const n = i + 1;
+  const id = "semana-" + n;
+  const imgSrc = s.img || ("imagenes/semana-" + pad(n) + ".jpg");
+
+  // chip del índice
+  const chip = document.createElement("a");
+  chip.href = "#" + id;
+  chip.textContent = n;
+  chip.setAttribute("aria-label", "Ir a la semana " + n);
+  chips.appendChild(chip);
+
+  // sección de la semana
+  const sec = document.createElement("section");
+  sec.className = "semana";
+  sec.id = id;
+  sec.innerHTML = `
+    <div class="wrap">
+      <div class="reveal">
+        <span class="num">Semana ${n}</span>
+        <h3></h3>
+        <p></p>
+        <ul class="tags"></ul>
+      </div>
+      <figure class="lamina reveal d2">
+        <div class="vista"></div>
+        <figcaption class="cajetin"><span>Lámina <b>${pad(n)}</b></span><span>Semana <b>${n} de ${SEMANAS.length}</b></span></figcaption>
+      </figure>
+    </div>`;
+  sec.querySelector("h3").textContent = s.t;
+  sec.querySelector("p").textContent = s.d;
+  s.tags.forEach((t) => {
+    const li = document.createElement("li");
+    li.textContent = t;
+    sec.querySelector(".tags").appendChild(li);
+  });
+
+  // imagen con respaldo si el archivo no existe
+  const vista = sec.querySelector(".vista");
+  const img = new Image();
+  img.loading = "lazy";
+  img.alt = "Lámina de la semana " + n + ": " + s.t;
+  img.src = imgSrc;
+  img.onload = () => {
+    vista.appendChild(img);
+    vista.onclick = () => { visor.querySelector("img").src = img.src; visor.showModal(); };
+  };
+  img.onerror = () => {
+    vista.style.cursor = "default";
+    vista.appendChild(crearPlaceholder("Agrega tu lámina en " + imgSrc));
+  };
+
+  cont.appendChild(sec);
+});
+
+/* 4. Visor: se cierra al tocar o con Escape */
+visor.addEventListener("click", () => visor.close());
+
+/* 5. Video de presentación */
+(function () {
+  const p = $("#pantalla");
+  const v = CONFIG.video;
+  if (v.tipo === "youtube" && v.id) {
+    const f = document.createElement("iframe");
+    f.src = "https://www.youtube.com/embed/" + v.id;
+    f.title = "Video de presentación";
+    f.allow = "accelerometer; encrypted-media; picture-in-picture; fullscreen";
+    f.allowFullscreen = true;
+    p.appendChild(f);
+  } else if (v.tipo === "archivo" && v.src) {
+    const vid = document.createElement("video");
+    vid.controls = true;
+    vid.preload = "metadata";
+    vid.src = v.src;
+    vid.onerror = () => { vid.remove(); p.appendChild(crearPlaceholder("Agrega tu video en " + v.src)); };
+    p.appendChild(vid);
+  } else {
+    p.appendChild(crearPlaceholder("Agrega aquí tu video de presentación"));
+  }
+})();
+
+/* 6. Animación de aparición al hacer scroll */
+const io = new IntersectionObserver((entradas) => {
+  entradas.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+/* 7. Barra de progreso de lectura */
+const barra = $("#progreso");
+addEventListener("scroll", () => {
+  const h = document.documentElement;
+  barra.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100 + "%";
+}, { passive: true });
+</script>
+</body>
+</html>
